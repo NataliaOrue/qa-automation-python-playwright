@@ -1,0 +1,5 @@
+[pytest]
+markers =
+    e2e: Pruebas End-to-End de flujo completo
+    negative: Pruebas negativas y de validación de bordes
+addopts = --html=report.html --self-contained-html
