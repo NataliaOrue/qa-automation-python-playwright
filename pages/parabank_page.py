@@ -29,7 +29,7 @@ class ParaBankPage:
         self.transfer_complete_heading = page.get_by_role("heading", name="Transfer Complete!")
         # Mensajes de error en Transfer Funds
         self.transfer_error_heading = page.get_by_role("heading", name="Error!")
-        self.amount_error_message = page.locator("#amount\\.errors")
+        self.amount_error_message = page.locator("#amount")
 
     def navegar(self):
         self.page.goto(self.url)

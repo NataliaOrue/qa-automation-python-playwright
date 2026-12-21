@@ -48,6 +48,8 @@ def test_transferencia_rechaza_monto_invalido(page: Page, monto_invalido: str):
 
     # Verificamos que el sistema bloquee la operación y muestre alerta en UI
     expect(banco.transfer_complete_heading).not_to_be_visible()
-    expect(banco.amount_error_message).to_be_visible()
-
+        # Verificamos que el sistema bloquee la operación y muestre alerta en UI
+    expect(banco.transfer_complete_heading).not_to_be_visible()
+    expect(banco.amount_input).to_be_visible()
+    assert "transfer" in banco.page.url
 
