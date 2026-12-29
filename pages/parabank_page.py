@@ -1,6 +1,5 @@
 from playwright.sync_api import Page
 
-
 class ParaBankPage:
     def __init__(self, page: Page):
         self.page = page
@@ -27,9 +26,10 @@ class ParaBankPage:
         self.to_account_select = page.locator("#toAccountId")
         self.transfer_button = page.locator('input[type="submit"][value="Transfer"]')
         self.transfer_complete_heading = page.get_by_role("heading", name="Transfer Complete!")
-        # Mensajes de error en Transfer Funds
-        self.transfer_error_heading = page.get_by_role("heading", name="Error!")
-        self.amount_error_message = page.locator("#amount")
+
+        # Mensajes de error en Transfer Funds - por CSS, más estable
+        self.transfer_error_heading = page.locator("h1.title", has_text="Error")
+        self.internal_error_message = page.locator("p.error", has_text="An internal error has occurred and has been logged.")
 
     def navegar(self):
         self.page.goto(self.url)
@@ -64,16 +64,14 @@ class ParaBankPage:
         self.to_account_select.select_option(cuenta_destino)
         self.amount_input.fill(monto)
 
-        # Interceptamos la llamada real a la API de transferencia
         with self.page.expect_response(
             lambda res: "/services_proxy/bank/transfer" in res.url and res.status == 200
         ):
             self.transfer_button.click()
+
     def intentar_transferencia_invalida(self, monto: str):
         """Intenta enviar una transferencia con datos inválidos para probar validaciones."""
         self.transfer_funds_link.click()
         self.from_account_select.locator("option").first.wait_for(state="attached")
         self.amount_input.fill(monto)
         self.transfer_button.click()
-
-

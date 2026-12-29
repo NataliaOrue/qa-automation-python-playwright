@@ -2,7 +2,6 @@ import pytest
 from playwright.sync_api import Page, expect
 from pages.parabank_page import ParaBankPage
 
-
 @pytest.mark.e2e
 @pytest.mark.parametrize("monto_transferencia", [150.00])
 def test_transferencia_corporativa_e2e(page: Page, monto_transferencia: float):
@@ -35,6 +34,7 @@ def test_transferencia_corporativa_e2e(page: Page, monto_transferencia: float):
 
     assert saldo_origen_despues == pytest.approx(saldo_origen_antes - monto_transferencia)
     assert saldo_destino_despues == pytest.approx(saldo_destino_antes + monto_transferencia)
+
 @pytest.mark.negative
 @pytest.mark.parametrize("monto_invalido", ["", "ABC", "@#$"])
 def test_transferencia_rechaza_monto_invalido(page: Page, monto_invalido: str):
@@ -48,8 +48,4 @@ def test_transferencia_rechaza_monto_invalido(page: Page, monto_invalido: str):
 
     # Verificamos que el sistema bloquee la operación y muestre alerta en UI
     expect(banco.transfer_complete_heading).not_to_be_visible()
-        # Verificamos que el sistema bloquee la operación y muestre alerta en UI
-    expect(banco.transfer_complete_heading).not_to_be_visible()
-    expect(banco.amount_input).to_be_visible()
-    assert "transfer" in banco.page.url
-
+    expect(banco.transfer_error_heading).to_be_visible(timeout=10000)
